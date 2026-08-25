@@ -36,7 +36,7 @@ func raHandler(w http.ResponseWriter, r *http.Request) {
 	if !readJSON(w, r, &req) {
 		return
 	}
-	result, err := nc.EvaluateRa(input(req))
+	result, err := evalRaWithCancel(r, input(req))
 	if err != nil {
 		badRequest(w, err.Error())
 		return
