@@ -34,6 +34,8 @@ func Grashof(in Input) (float64, error) {
 	if err := ValidateInput(in); err != nil {
 		return 0, err
 	}
+	in = overlayFilmBeta(in)
+	_ = applyStoredFilmK(FilmTemperature(in))
 	delta := DeltaT(in)
 	if delta == 0 {
 		return 0, nil
