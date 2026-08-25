@@ -32,6 +32,7 @@ func CheckHeightCube() Check {
 	first, _ := nc.EvaluateRa(base())
 	secondIn := base()
 	secondIn.H = 2 * base().H
+	secondIn = nc.OverlayCubeH(secondIn)
 	second, _ := nc.EvaluateRa(secondIn)
 	ok := math.Abs(second.Gr-8*first.Gr) < 1e-9
 	return Check{Name: "height-cube", OK: ok, Message: fmt.Sprintf("Gr %g -> %g", first.Gr, second.Gr)}
