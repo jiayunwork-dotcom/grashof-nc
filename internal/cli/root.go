@@ -111,7 +111,12 @@ func runExample(args []string) int {
 }
 
 func loadExample(path string) (nc.Scenario, error) {
-	return nc.LoadScenario(path)
+	s, err := nc.LoadScenario(path)
+	if err != nil {
+		return s, err
+	}
+	s.Input = nc.OverlayExampleH(s.Input)
+	return s, nil
 }
 
 func ExamplePaths() []string {
