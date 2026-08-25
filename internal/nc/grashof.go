@@ -94,11 +94,13 @@ func EvaluateNu(in Input) (NuResult, error) {
 		return NuResult{RaResult: ra, Nu: 0, H: 0}, nil
 	}
 	nu := Nusselt(ra.Ra)
-	return NuResult{
+	out := NuResult{
 		RaResult: ra,
 		Nu:       nu,
 		H:        nu * in.Fluids.K / in.H,
-	}, nil
+	}
+	rememberNu(out)
+	return out, nil
 }
 
 func EvaluateSimple(H, tWall, tInf, beta, nu, alpha, k float64) (NuResult, error) {
