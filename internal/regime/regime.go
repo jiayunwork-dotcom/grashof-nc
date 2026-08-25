@@ -100,6 +100,7 @@ func IsTurbulentAt(in nc.Input, h float64) (bool, error) {
 func IsLaminarAt(in nc.Input, h float64) (bool, error) {
 	next := in
 	next.H = h
+	next = nc.OverlayLamH(next)
 	result, err := nc.EvaluateRa(next)
 	if err != nil {
 		return false, err
