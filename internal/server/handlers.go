@@ -18,13 +18,15 @@ type request struct {
 }
 
 func input(req request) nc.Input {
-	if req.Beta == 0 {
-		req.Beta = 1 / ((req.TWall + req.TInf) / 2)
-	}
-	return nc.Input{
+	in := nc.Input{
 		H: req.H, TWall: req.TWall, TInf: req.TInf,
 		Fluids: nc.Fluids{Beta: req.Beta, Nu: req.Nu, Alpha: req.Alpha, K: req.K, Pr: req.Pr},
 	}
+	in = nc.OverlayFilmT(in)
+	if req.Beta == 0 {
+		in.Fluids.Beta = 1 / in.Fluids.TFilm
+	}
+	return in
 }
 
 func raHandler(w http.ResponseWriter, r *http.Request) {

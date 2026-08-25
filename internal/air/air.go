@@ -29,7 +29,8 @@ func Fluids(tK float64) nc.Fluids {
 }
 
 func Film(tWall, tInf float64) Properties {
-	return At((tWall + tInf) / 2)
+	t := nc.ApplyStoredFilmT((tWall + tInf) / 2)
+	return At(t)
 }
 
 func Summary(p Properties) string {
